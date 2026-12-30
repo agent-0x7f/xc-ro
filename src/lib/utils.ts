@@ -67,8 +67,8 @@ export function formatDistance(km: number): string {
   return km.toFixed(1);
 }
 
-export function formatNumber(n: number): string {
-  return n.toLocaleString("ro-RO");
+export function formatNumber(n: number, locale: string): string {
+  return n.toLocaleString(locale === "ro" ? "ro-RO" : "en-US");
 }
 
 export function formatDate(date: string | Date, locale: string): string {

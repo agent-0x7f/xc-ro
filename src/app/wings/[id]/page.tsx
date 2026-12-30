@@ -99,7 +99,7 @@ export default async function WingDetailPage({ params }: { params: Promise<{ id:
       {/* Stats cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="bg-white rounded-lg border border-gray-200 p-3 text-center">
-          <div className="text-2xl font-bold text-gray-900">{formatNumber(totalFlights)}</div>
+          <div className="text-2xl font-bold text-gray-900">{formatNumber(totalFlights, locale)}</div>
           <div className="text-xs text-gray-500">{t("totalFlights")}</div>
         </div>
         <div className="bg-white rounded-lg border border-gray-200 p-3 text-center">
@@ -107,7 +107,7 @@ export default async function WingDetailPage({ params }: { params: Promise<{ id:
           <div className="text-xs text-gray-500">{t("pilotsCount")}</div>
         </div>
         <div className="bg-white rounded-lg border border-gray-200 p-3 text-center">
-          <div className="text-2xl font-bold text-gray-900">{formatNumber(Math.round(totalKm))}</div>
+          <div className="text-2xl font-bold text-gray-900">{formatNumber(Math.round(totalKm), locale)}</div>
           <div className="text-xs text-gray-500">{t("totalKm")}</div>
         </div>
         <div className="bg-white rounded-lg border border-gray-200 p-3 text-center">

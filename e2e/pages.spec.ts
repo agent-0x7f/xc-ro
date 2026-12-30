@@ -73,6 +73,19 @@ test.describe("Pilots page", () => {
     await waitForCharts(page, 1);
     await expect(page).toHaveScreenshot("pilots.png", { fullPage: true });
   });
+
+  // Ion Popescu's total is over 1000 km, so its separator shows which locale formatted it
+  test("server and browser render the same numbers", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.goto("/pilots");
+    await waitForCharts(page, 1);
+    await expect(page.getByRole("row", { name: /Ion Popescu/ })).toContainText("1.477");
+    expect(errors.filter((e) => /hydrat/i.test(e))).toEqual([]);
+  });
 });
 
 test.describe("Flights page", () => {

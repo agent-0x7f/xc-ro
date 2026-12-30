@@ -1273,7 +1273,7 @@ exports[`Snapshot: PilotsTable matches snapshot 1`] = `
           <td
             class="px-2 py-2 text-gray-700 text-right"
           >
-            12,500.5
+            12.500,5
           </td>
           <td
             class="px-2 py-2 text-gray-700 text-right"
@@ -1283,7 +1283,7 @@ exports[`Snapshot: PilotsTable matches snapshot 1`] = `
           <td
             class="px-2 py-2 text-gray-700 text-right"
           >
-            18,000.2
+            18.000,2
           </td>
           <td
             class="px-2 py-2 text-gray-700 text-right"
@@ -1338,7 +1338,7 @@ exports[`Snapshot: PilotsTable matches snapshot 1`] = `
           <td
             class="px-2 py-2 text-gray-700 text-right"
           >
-            3,200
+            3.200
           </td>
           <td
             class="px-2 py-2 text-gray-700 text-right"
@@ -1348,7 +1348,7 @@ exports[`Snapshot: PilotsTable matches snapshot 1`] = `
           <td
             class="px-2 py-2 text-gray-700 text-right"
           >
-            5,600
+            5.600
           </td>
           <td
             class="px-2 py-2 text-gray-700 text-right"

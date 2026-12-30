@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
-import { pilotPath, takeoffPath, formatDate, removeDiacritics } from "@/lib/utils";
+import { pilotPath, takeoffPath, formatDate, formatNumber, removeDiacritics } from "@/lib/utils";
 import SortHeader from "@/components/SortHeader";
 
 interface Pilot {
@@ -107,9 +107,9 @@ export default function PilotsTable({ pilots }: { pilots: Pilot[] }) {
                   </Link>
                 </td>
                 <td className="px-2 py-2 text-gray-700 text-right">{p.flight_count}</td>
-                <td className="px-2 py-2 text-gray-700 text-right">{p.total_km.toLocaleString()}</td>
-                <td className="px-2 py-2 text-gray-700 text-right">{p.total_hours.toLocaleString()}</td>
-                <td className="px-2 py-2 text-gray-700 text-right">{p.total_score.toLocaleString()}</td>
+                <td className="px-2 py-2 text-gray-700 text-right">{formatNumber(p.total_km, locale)}</td>
+                <td className="px-2 py-2 text-gray-700 text-right">{formatNumber(p.total_hours, locale)}</td>
+                <td className="px-2 py-2 text-gray-700 text-right">{formatNumber(p.total_score, locale)}</td>
                 <td className="px-2 py-2 text-gray-700 text-right">{p.avg_distance.toFixed(1)}</td>
                 <td className="px-2 py-2 font-medium text-right">{p.max_distance.toFixed(1)} km</td>
                 <td className="px-2 py-2 text-gray-700 text-right">{p.active_years}</td>
