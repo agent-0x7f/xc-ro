@@ -211,7 +211,7 @@ e2e/                         # Playwright visual/e2e tests
 ├── pages.spec.ts            # Page rendering tests
 └── interactions.spec.ts     # User interaction tests
 
-jest.config.ts               # Jest configuration
+jest.config.mjs              # Jest configuration
 jest.setup.ts                # Jest setup (@testing-library/jest-dom)
 playwright.config.ts         # Playwright configuration
 ```
@@ -294,7 +294,7 @@ Database query results are cached using Next.js `unstable_cache` from `next/cach
    ```
 3. Use `getCachedFoo` in page files; keep `getFoo` for tests
 
-**Jest compatibility:** `unstable_cache` pulls in Next.js server internals that break in jsdom. The mock at `src/__mocks__/next-cache.ts` (mapped via `moduleNameMapper` in `jest.config.ts`) makes `unstable_cache` a pass-through so the cached wrappers behave identically to the raw functions in tests.
+**Jest compatibility:** `unstable_cache` pulls in Next.js server internals that break in jsdom. The mock at `src/__mocks__/next-cache.ts` (mapped via `moduleNameMapper` in `jest.config.mjs`) makes `unstable_cache` a pass-through so the cached wrappers behave identically to the raw functions in tests.
 
 **Cache backend — in-memory only:** Next.js's default cache handler writes each cache entry to a file under `.next/cache/fetch-cache/`. With ~52 cached wrappers, many of them keyed by entity ID, that directory can accumulate tens of thousands of tiny files in the container's writable overlayfs layer. On Kubernetes nodes (kubelet + containerd) this triggers an aggressive `newfstatat` loop when kubelet recomputes ephemeral-storage usage — pinning containerd at >100% CPU.
 
