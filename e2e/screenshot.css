@@ -1,0 +1,5 @@
+/* WebKit shows today's date in an empty date field */
+input[type="date"] {
+  width: 7rem;
+  color: transparent !important;
+}
