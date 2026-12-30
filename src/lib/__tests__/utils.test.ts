@@ -203,14 +203,13 @@ describe("formatDistance", () => {
 });
 
 describe("formatNumber", () => {
-  it("formats with Romanian locale separators", () => {
-    const result = formatNumber(12345);
-    // Romanian locale uses period as thousands separator
-    expect(result).toBe("12.345");
+  it("uses the site language's thousands separator", () => {
+    expect(formatNumber(12345, "ro")).toBe("12.345");
+    expect(formatNumber(12345, "en")).toBe("12,345");
   });
 
   it("formats small numbers without separators", () => {
-    expect(formatNumber(42)).toBe("42");
+    expect(formatNumber(42, "ro")).toBe("42");
   });
 });
 

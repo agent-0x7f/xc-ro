@@ -16,7 +16,7 @@ import {
   getCachedPilotDistanceHistogram,
   getCachedPilotDna,
 } from "@/lib/queries/pilots";
-import { takeoffPath, formatDuration } from "@/lib/utils";
+import { takeoffPath, formatDuration, formatNumber } from "@/lib/utils";
 import PilotDetailCharts from "@/components/PilotDetailCharts";
 import PilotFlightsTable from "@/components/PilotFlightsTable";
 import { JsonLd } from "@/components/JsonLd";
@@ -89,9 +89,9 @@ export default async function PilotDetailPage({ params }: { params: Promise<{ us
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
           { label: t("totalFlights"), value: s.total_flights },
-          { label: t("totalKm"), value: `${Number(s.total_km).toLocaleString()} km` },
+          { label: t("totalKm"), value: `${formatNumber(Number(s.total_km), locale)} km` },
           { label: t("totalAirtime"), value: formatDuration(s.total_airtime) },
-          { label: t("totalScore"), value: Number(s.total_score).toLocaleString() },
+          { label: t("totalScore"), value: formatNumber(Number(s.total_score), locale) },
           { label: t("maxDistance"), value: `${Number(s.max_distance).toFixed(1)} km` },
           { label: t("avgDistance"), value: `${Number(s.avg_distance).toFixed(1)} km` },
           { label: t("activeSince"), value: s.active_since },

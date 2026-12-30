@@ -68,11 +68,11 @@ export default async function HomePage() {
       {/* Stats Bar */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
-          { label: t("totalFlights"), value: Number(stats.total_flights).toLocaleString(), href: "/flights" },
-          { label: t("totalPilots"), value: Number(stats.total_pilots).toLocaleString(), href: "/pilots" },
-          { label: t("activeTakeoffs"), value: Number(stats.active_takeoffs).toLocaleString(), href: "/takeoffs" },
-          { label: t("totalDistance"), value: `${Number(stats.total_distance).toLocaleString()} km`, href: null },
-          { label: t("totalHours"), value: `${Number(stats.total_hours).toLocaleString()} h`, href: null },
+          { label: t("totalFlights"), value: formatNumber(Number(stats.total_flights), locale), href: "/flights" },
+          { label: t("totalPilots"), value: formatNumber(Number(stats.total_pilots), locale), href: "/pilots" },
+          { label: t("activeTakeoffs"), value: formatNumber(Number(stats.active_takeoffs), locale), href: "/takeoffs" },
+          { label: t("totalDistance"), value: `${formatNumber(Number(stats.total_distance), locale)} km`, href: null },
+          { label: t("totalHours"), value: `${formatNumber(Number(stats.total_hours), locale)} h`, href: null },
         ].map((s) => {
           const content = (
             <>
@@ -163,7 +163,7 @@ export default async function HomePage() {
                 <Link href={takeoffPath(tk.id, tk.name)} className="text-sm text-blue-600 hover:underline truncate">
                   {i + 1}. {tk.name}
                 </Link>
-                <span className="text-sm text-gray-500 shrink-0 ml-2">{formatNumber(tk.flight_count)} {tc("flights")}</span>
+                <span className="text-sm text-gray-500 shrink-0 ml-2">{formatNumber(tk.flight_count, locale)} {tc("flights")}</span>
               </div>
             ))}
           </div>
@@ -180,7 +180,7 @@ export default async function HomePage() {
                 <Link href={pilotPath(p.username)} className="text-sm text-blue-600 hover:underline truncate">
                   {i + 1}. {p.name}
                 </Link>
-                <span className="text-sm text-gray-500 shrink-0 ml-2">{Number(p.total_km).toLocaleString()} km</span>
+                <span className="text-sm text-gray-500 shrink-0 ml-2">{formatNumber(Number(p.total_km), locale)} km</span>
               </div>
             ))}
           </div>
@@ -224,7 +224,7 @@ export default async function HomePage() {
                   </Link>
                   <span className="ml-1 px-1 py-0.5 bg-gray-100 rounded-sm text-[10px] text-gray-500">{w.category}</span>
                 </div>
-                <span className="text-sm text-gray-500 shrink-0 ml-2">{Number(w.total_km).toLocaleString()} km</span>
+                <span className="text-sm text-gray-500 shrink-0 ml-2">{formatNumber(Number(w.total_km), locale)} km</span>
               </div>
             ))}
           </div>

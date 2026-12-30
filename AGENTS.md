@@ -353,7 +353,7 @@ Every new feature, improvement, or bug fix **must** include tests unless the cha
 
 12. **`next dev` edits AGENTS.md**: since Next.js 16.3, `next dev` appends a `nextjs-agent-rules` block to `AGENTS.md` when it detects an AI agent. Don't commit it (`git checkout AGENTS.md`); `agentRules: false` in `next.config.mjs` turns it off.
 
-13. **Locale-dependent formatting in client components breaks hydration**: the server formats with its own locale and time zone (UTC in production), the browser with the user's, so `toLocaleString()` and friends without an explicit locale and time zone render differently on each side. `PilotsTable` does this (`1,615` vs `1.615`), which is a known hydration error on `/pilots`. Format on the server, or pass a fixed locale/time zone.
+13. **Locale-dependent formatting in client components breaks hydration**: the server formats with its own locale and time zone (UTC in production), the browser with the user's, so `toLocaleString()` and friends without an explicit locale and time zone render differently on each side. Pass the site's locale (`formatNumber`, `formatDate`) and a fixed time zone, or format on the server.
 
 ## Git Hygiene
 
